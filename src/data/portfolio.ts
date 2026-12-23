@@ -26,6 +26,7 @@ export interface ExperienceItem {
 	period: string;
 	role: string;
 	company: string;
+	companyProfile?: string | null;
 	location: string;
 	summary: string;
 	highlights: string[];
@@ -65,6 +66,7 @@ export const EXPERIENCES: ExperienceItem[] = [
 		period: "Jan 2026 — PRESENT",
 		role: "Junior Full-Stack Engineer",
 		company: "Pallaka Techno",
+		companyProfile: "https://pallakatechno.co.id",
 		location: "Makassar, ID",
 		summary:
 			"Build and improve software systems across new product development, legacy modernization, and shared platform design.",
