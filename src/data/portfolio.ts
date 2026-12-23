@@ -39,6 +39,18 @@ export interface StackGroup {
 	items: string[];
 }
 
+export const PORTFOLIO_COPY = {
+	contact: {
+		directChannelsDescription:
+			"Open to software engineering opportunities, project discussions, and collaboration with teams where I can contribute and keep learning.",
+		formDescription:
+			"Tell me about a project, opportunity, or collaboration.",
+		namePlaceholder: "Jane Doe",
+		emailPlaceholder: "janedoe@gmail.com",
+		messagePlaceholder: "Tell me about what you are building...",
+	},
+} as const;
+
 export const PROFILE = {
 	handle: "rflihmmm",
 	name: "Rafli Hamdani",

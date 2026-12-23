@@ -1,10 +1,5 @@
 import { useState, type FormEvent } from "react";
-import {
-	CheckIcon,
-	CopyIcon,
-	MailIcon,
-	SendIcon,
-} from "lucide-react";
+import { CheckIcon, CopyIcon, MailIcon, SendIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -28,7 +23,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
-import { PROFILE } from "@/data/portfolio";
+import { PORTFOLIO_COPY, PROFILE } from "@/data/portfolio";
 
 interface FormErrors {
 	name?: string;
@@ -102,8 +97,7 @@ export function ContactSection() {
 					<div className="flex flex-col gap-3">
 						<h3 className="text-sm font-medium">Direct Channels</h3>
 						<p className="text-xs leading-relaxed text-muted-foreground">
-							Open for full-stack architecture consulting, founding engineer
-							roles, or technical advisory. Usually replies within 24 hours.
+							{PORTFOLIO_COPY.contact.directChannelsDescription}
 						</p>
 					</div>
 
@@ -180,7 +174,7 @@ export function ContactSection() {
 					<CardHeader>
 						<CardTitle className="text-sm">Send a Message</CardTitle>
 						<CardDescription className="text-xs">
-							Share your project scope, timeline, or role details.
+							{PORTFOLIO_COPY.contact.formDescription}
 						</CardDescription>
 					</CardHeader>
 					<CardContent>
@@ -191,8 +185,8 @@ export function ContactSection() {
 									<span>Email draft opened</span>
 								</div>
 								<p className="text-xs leading-relaxed text-muted-foreground">
-									Your email client should open with the message details filled in. If it
-									doesn't, email directly at{" "}
+									Your email client should open with the message details filled
+									in. If it doesn't, email directly at{" "}
 									<a
 										href={`mailto:${PROFILE.email}`}
 										className="underline underline-offset-4 hover:text-foreground"
@@ -217,7 +211,7 @@ export function ContactSection() {
 										<FieldLabel htmlFor="contact-name">Name</FieldLabel>
 										<Input
 											id="contact-name"
-											placeholder="Ada Lovelace"
+											placeholder={PORTFOLIO_COPY.contact.namePlaceholder}
 											value={name}
 											onChange={(e) => setName(e.target.value)}
 											aria-invalid={Boolean(errors.name) || undefined}
@@ -230,7 +224,7 @@ export function ContactSection() {
 										<Input
 											id="contact-email"
 											type="email"
-											placeholder="ada@analytical.engine"
+											placeholder={PORTFOLIO_COPY.contact.emailPlaceholder}
 											value={email}
 											onChange={(e) => setEmail(e.target.value)}
 											aria-invalid={Boolean(errors.email) || undefined}
@@ -242,7 +236,7 @@ export function ContactSection() {
 										<FieldLabel htmlFor="contact-message">Message</FieldLabel>
 										<Textarea
 											id="contact-message"
-											placeholder="Tell me about what you are building..."
+											placeholder={PORTFOLIO_COPY.contact.messagePlaceholder}
 											rows={4}
 											value={message}
 											onChange={(e) => setMessage(e.target.value)}
