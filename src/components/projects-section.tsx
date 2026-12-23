@@ -23,6 +23,8 @@ import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { PROJECTS, type Project, type ProjectCategory } from "@/data/portfolio"
 
+const ENABLE_PROJECT_FILTER = false
+
 const CATEGORIES: { value: ProjectCategory; label: string }[] = [
   { value: "all", label: "All" },
   { value: "fullstack", label: "Full-Stack" },
@@ -49,25 +51,27 @@ export function ProjectsSection() {
           <h2 className="text-xl font-semibold tracking-tight">Projects</h2>
         </div>
 
-        <Tabs
-          value={category}
-          onValueChange={(value) => setCategory(value as ProjectCategory)}
-        >
-          <TabsList>
-            {CATEGORIES.map((cat) => (
-              <TabsTrigger key={cat.value} value={cat.value}>
-                {cat.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <TabsContent value={category} className="hidden" />
-        </Tabs>
+        {ENABLE_PROJECT_FILTER && (
+          <Tabs
+            value={category}
+            onValueChange={(value) => setCategory(value as ProjectCategory)}
+          >
+            <TabsList>
+              {CATEGORIES.map((cat) => (
+                <TabsTrigger key={cat.value} value={cat.value}>
+                  {cat.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <TabsContent value={category} className="hidden" />
+          </Tabs>
+        )}
       </div>
 
       <Separator />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {filteredProjects.map((project) => (
+        {(ENABLE_PROJECT_FILTER ? filteredProjects : PROJECTS).map((project) => (
           <Card key={project.id} className="flex flex-col justify-between">
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
