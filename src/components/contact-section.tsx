@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import {
-	ArrowUpRightIcon,
 	CheckIcon,
 	CopyIcon,
 	MailIcon,
@@ -73,6 +72,12 @@ export function ContactSection() {
 			setErrors(nextErrors);
 			return;
 		}
+
+		const subject = encodeURIComponent(`Portfolio inquiry from ${name.trim()}`);
+		const body = encodeURIComponent(
+			`Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+		);
+		window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
 
 		setErrors({});
 		setSubmitted(true);
@@ -183,11 +188,11 @@ export function ContactSection() {
 							<div className="flex flex-col gap-4 border p-4">
 								<div className="flex items-center gap-2 text-sm font-medium">
 									<CheckIcon className="size-4" aria-hidden="true" />
-									<span>Message queued locally</span>
+									<span>Email draft opened</span>
 								</div>
 								<p className="text-xs leading-relaxed text-muted-foreground">
-									Thanks for reaching out. Since this is a static portfolio, you
-									can also email directly at{" "}
+									Your email client should open with the message details filled in. If it
+									doesn't, email directly at{" "}
 									<a
 										href={`mailto:${PROFILE.email}`}
 										className="underline underline-offset-4 hover:text-foreground"

@@ -49,7 +49,7 @@ export const PROFILE = {
 	bio: "Building pragmatic web systems, reliable APIs, and minimalist tooling. Focused on performance, clean architecture, and zero-bloat interfaces.",
 	links: {
 		github: "https://github.com/rflihmmm",
-		linkedin: "https://linkedin.com/in/raflihamdani",
+		linkedin: "https://linkedin.com/in/rafli-hamdani",
 		instagram: "https://instagram.com/rflihmmm",
 	},
 	stats: [
